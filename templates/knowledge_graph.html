@@ -1,0 +1,152 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgentX | Neural Nexus</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/graph.css') }}">
+</head>
+
+<body>
+
+<div class="app">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <span class="logo">✦</span>
+            <div>
+                <h2>AGENT<span>X</span></h2>
+                <small>NEURAL NEXUS</small>
+            </div>
+        </div>
+
+        <div class="menu-title">WORKSPACE</div>
+        <div class="menu active">◈ Knowledge Graph</div>
+        <div class="menu">⌘ AI Research</div>
+        <div class="menu">◎ Intelligence</div>
+
+        <div class="sidebar-bottom">
+            <div class="online-dot"></div>
+            SYSTEM OPERATIONAL
+        </div>
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar">
+            <div>
+                <h1>Knowledge <span>Universe</span></h1>
+                <p>Explore connections. Discover intelligence.</p>
+            </div>
+
+            <div class="status">● LIVE SYSTEM</div>
+        </header>
+
+        <section class="stats">
+
+            <div class="stat-card">
+                <small>TOTAL ENTITIES</small>
+                <h2>{{ stats.nodes }}</h2>
+                <span>Knowledge nodes</span>
+            </div>
+
+            <div class="stat-card">
+                <small>CONNECTIONS</small>
+                <h2>{{ stats.edges }}</h2>
+                <span>Relationships</span>
+            </div>
+
+            <div class="stat-card">
+                <small>CATEGORIES</small>
+                <h2>{{ stats.categories }}</h2>
+                <span>Knowledge groups</span>
+            </div>
+
+            <div class="stat-card">
+                <small>ENGINE STATUS</small>
+                <h2 class="active-text">ACTIVE</h2>
+                <span>Network ready</span>
+            </div>
+
+        </section>
+
+        <section class="workspace">
+
+            <div class="graph-section">
+
+                <div class="graph-header">
+                    <div>
+                        <h2>Neural Network</h2>
+                        <p>Interactive knowledge visualization</p>
+                    </div>
+
+                    <button onclick="resetGraph()">↻ Reset View</button>
+                </div>
+
+                <div class="search-bar">
+                    <input
+                        type="text"
+                        id="searchInput"
+                        placeholder="Search entities..."
+                        oninput="searchNodes()"
+                    >
+                </div>
+
+                <div class="graph-container">
+                    <iframe
+                        id="graphFrame"
+                        src="/static/knowledge_network.html"
+                        title="Interactive Knowledge Graph">
+                    </iframe>
+                </div>
+
+                <div class="legend">
+                    <span><i class="purple"></i> Technology</span>
+                    <span><i class="cyan"></i> Concept</span>
+                    <span><i class="orange"></i> Field</span>
+                </div>
+
+            </div>
+
+            <aside class="insights">
+
+                <h2>Node Explorer</h2>
+                <p>Explore your knowledge universe.</p>
+
+                <div class="info-box">
+                    <small>SELECTED ENTITY</small>
+                    <h3 id="selectedNode">No node selected</h3>
+                    <p id="selectedCategory">
+                        Select a graph node to explore.
+                    </p>
+                </div>
+
+                <div class="info-box">
+                    <small>AI INSIGHTS</small>
+                    <p>
+                        Your knowledge network is ready.
+                        Explore connected concepts to discover
+                        relationships and information.
+                    </p>
+                </div>
+
+                <button class="refresh-btn" onclick="location.reload()">
+                    Refresh Network
+                </button>
+
+            </aside>
+
+        </section>
+
+        <footer>
+            AGENTX NEURAL NEXUS <span>·</span> INTELLIGENCE VISUALIZATION
+        </footer>
+
+    </main>
+</div>
+
+<script src="{{ url_for('static', filename='js/graph.js') }}"></script>
+
+</body>
+</html>
