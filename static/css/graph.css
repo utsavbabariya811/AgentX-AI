@@ -1,95 +1,216 @@
 
+/* =========================================
+   AGENTX NEURAL NEXUS
+   FUTURISTIC DARK UI
+========================================= */
+
+:root {
+    --bg: #090914;
+    --sidebar: #10101e;
+    --panel: #11111f;
+    --panel-light: #191829;
+    --border: #28253d;
+    --purple: #a78bfa;
+    --purple-light: #c4b5fd;
+    --cyan: #06b6d4;
+    --orange: #f59e0b;
+    --text: #f5f3ff;
+    --muted: #89859e;
+    --green: #4ade80;
+}
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
-body {
-    background: #090914;
-    color: #f5f3ff;
-    font-family: Inter, Segoe UI, sans-serif;
+html {
+    min-height: 100%;
 }
+
+body {
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Inter, "Segoe UI", sans-serif;
+    overflow-x: hidden;
+}
+
+/* =========================================
+   MAIN APPLICATION LAYOUT
+========================================= */
 
 .app {
     display: flex;
+    width: 100%;
     min-height: 100vh;
 }
 
+/* =========================================
+   SIDEBAR
+========================================= */
+
 .sidebar {
-    width: 245px;
-    background: #10101e;
-    border-right: 1px solid #25223b;
-    padding: 28px 20px;
+    width: 250px;
+    min-width: 250px;
+    flex: 0 0 250px;
+
+    min-height: 100vh;
+    padding: 28px 18px;
+
     display: flex;
     flex-direction: column;
+
+    background: var(--sidebar);
+    border-right: 1px solid var(--border);
+
+    overflow-x: hidden;
 }
+
+/* BRAND */
 
 .brand {
     display: flex;
-    gap: 12px;
     align-items: center;
-    margin-bottom: 60px;
+    gap: 12px;
+
+    margin-bottom: 55px;
 }
 
 .logo {
     font-size: 36px;
-    color: #a78bfa;
+    color: var(--purple);
+    text-shadow: 0 0 20px #8b5cf6;
 }
 
 .brand h2 {
+    font-size: 20px;
     letter-spacing: 3px;
 }
 
 .brand h2 span {
-    color: #a78bfa;
+    color: var(--purple);
 }
 
 .brand small {
+    display: block;
+    margin-top: 4px;
+
     color: #77738f;
+    font-size: 9px;
     letter-spacing: 2px;
 }
+
+/* SIDEBAR TITLE */
 
 .menu-title {
-    color: #68647d;
+    color: #77738f;
     font-size: 11px;
-    margin-bottom: 20px;
     letter-spacing: 2px;
+
+    margin-bottom: 18px;
+    padding-left: 12px;
 }
 
-.menu {
-    padding: 16px;
+/* NAVIGATION */
+
+.sidebar nav,
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+
+    width: 100%;
+    gap: 10px;
+}
+
+/* NAVIGATION ITEMS */
+
+.sidebar .menu {
+    display: flex;
+    align-items: center;
+
+    width: 100%;
+    min-height: 50px;
+    flex: 0 0 auto;
+
+    padding: 13px 12px;
+    margin: 0;
+
     color: #aaa6c1;
-    border-radius: 10px;
-    margin-bottom: 10px;
+    background: transparent;
+
+    border: 1px solid transparent;
+    border-radius: 11px;
+
+    font-size: 14px;
+    line-height: 1.4;
+    font-weight: 500;
+
+    text-decoration: none;
+    white-space: nowrap;
+
+    overflow: hidden;
+    text-overflow: ellipsis;
+
+    cursor: pointer;
+    transition: all 0.25s ease;
 }
 
-.menu.active {
-    background: #28203f;
-    color: #c4b5fd;
-    border: 1px solid #6546a9;
+.sidebar .menu:hover {
+    color: var(--purple-light);
+    background: #211c36;
+    border-color: #3c315a;
+    transform: translateX(3px);
 }
+
+.sidebar .menu.active {
+    color: var(--purple-light);
+    background: #28203f;
+    border: 1px solid #6546a9;
+
+    box-shadow: 0 0 18px rgba(139, 92, 246, 0.12);
+}
+
+/* SIDEBAR FOOTER */
 
 .sidebar-bottom {
     margin-top: auto;
+    padding-top: 30px;
+
     color: #8f8ba5;
-    font-size: 11px;
+    font-size: 10px;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
 }
 
 .online-dot {
     display: inline-block;
+
     width: 8px;
     height: 8px;
-    background: #4ade80;
+
+    background: var(--green);
     border-radius: 50%;
+
     margin-right: 8px;
+
+    box-shadow: 0 0 10px var(--green);
 }
+
+/* =========================================
+   MAIN CONTENT
+========================================= */
 
 .main {
     flex: 1;
-    padding: 35px;
     min-width: 0;
+
+    padding: 35px;
 }
+
+/* TOP HEADER */
 
 .topbar,
 .graph-header {
@@ -101,50 +222,68 @@ body {
 
 .topbar h1 {
     font-size: 32px;
+    font-weight: 700;
 }
 
 .topbar h1 span {
-    color: #a78bfa;
+    color: var(--purple);
 }
 
 .topbar p,
 .graph-header p,
 .insights > p {
-    color: #89859e;
+    color: var(--muted);
     margin-top: 8px;
+    font-size: 13px;
 }
 
+/* STATUS */
+
 .status {
-    color: #4ade80;
+    color: var(--green);
     border: 1px solid #285c45;
     background: #10271f;
+
     padding: 10px 15px;
     border-radius: 20px;
+
     font-size: 11px;
+    white-space: nowrap;
 }
+
+/* =========================================
+   STATISTICS CARDS
+========================================= */
 
 .stats {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 16px;
+
     margin: 35px 0;
 }
 
 .stat-card,
 .graph-section,
 .insights {
-    background: #11111f;
-    border: 1px solid #28253d;
+    background: var(--panel);
+    border: 1px solid var(--border);
     border-radius: 16px;
 }
 
 .stat-card {
     padding: 22px;
+    transition: 0.25s ease;
+}
+
+.stat-card:hover {
+    border-color: #6546a9;
+    transform: translateY(-3px);
 }
 
 .stat-card small,
 .info-box small {
-    color: #89849f;
+    color: var(--muted);
     letter-spacing: 1px;
     font-size: 10px;
 }
@@ -160,19 +299,26 @@ body {
 }
 
 .active-text {
-    color: #4ade80;
+    color: var(--green);
     font-size: 21px !important;
 }
+
+/* =========================================
+   GRAPH WORKSPACE
+========================================= */
 
 .workspace {
     display: grid;
     grid-template-columns: minmax(0, 1fr) 280px;
     gap: 20px;
+
+    align-items: start;
 }
 
 .graph-section,
 .insights {
     padding: 22px;
+    min-width: 0;
 }
 
 .graph-header h2,
@@ -180,18 +326,32 @@ body {
     font-size: 18px;
 }
 
+/* =========================================
+   BUTTONS
+========================================= */
+
 button {
     background: #292044;
-    color: #c4b5fd;
+    color: var(--purple-light);
+
     border: 1px solid #6546a9;
     padding: 11px 15px;
+
     border-radius: 9px;
+    font-size: 12px;
+
     cursor: pointer;
+    transition: all 0.25s ease;
 }
 
 button:hover {
     background: #49316e;
+    box-shadow: 0 0 15px rgba(139, 92, 246, 0.2);
 }
+
+/* =========================================
+   SEARCH BAR
+========================================= */
 
 .search-bar {
     margin: 22px 0;
@@ -200,69 +360,115 @@ button:hover {
 .search-bar input {
     width: 100%;
     padding: 14px;
-    background: #090914;
+
+    background: var(--bg);
     border: 1px solid #302a4a;
+
     color: white;
     border-radius: 9px;
+
     outline: none;
+    font-size: 13px;
 }
 
 .search-bar input:focus {
-    border-color: #a78bfa;
+    border-color: var(--purple);
+    box-shadow: 0 0 12px rgba(167, 139, 250, 0.12);
 }
 
+.search-bar input::placeholder {
+    color: #77738f;
+}
+
+/* =========================================
+   GRAPH CANVAS
+========================================= */
+
 .graph-container {
+    width: 100%;
     height: 580px;
+
     overflow: hidden;
+
     border-radius: 12px;
     border: 1px solid #27233e;
-    background: #090914;
+
+    background: var(--bg);
 }
 
 .graph-container iframe {
+    display: block;
+
     width: 100%;
     height: 100%;
+
     border: 0;
+    background: var(--bg);
 }
+
+/* =========================================
+   GRAPH LEGEND
+========================================= */
 
 .legend {
     display: flex;
     gap: 20px;
     flex-wrap: wrap;
+
     margin-top: 20px;
+
     color: #aaa6c1;
     font-size: 12px;
 }
 
 .legend i {
     display: inline-block;
+
     width: 9px;
     height: 9px;
+
     border-radius: 50%;
     margin-right: 6px;
 }
 
-.purple { background: #8b5cf6; }
-.cyan { background: #06b6d4; }
-.orange { background: #f59e0b; }
+.purple {
+    background: #8b5cf6;
+}
+
+.cyan {
+    background: #06b6d4;
+}
+
+.orange {
+    background: #f59e0b;
+}
+
+/* =========================================
+   NODE EXPLORER / INSIGHTS
+========================================= */
 
 .info-box {
-    background: #191829;
+    background: var(--panel-light);
     border: 1px solid #302b48;
+
     border-radius: 12px;
     padding: 18px;
+
     margin-top: 22px;
 }
 
 .info-box h3 {
     margin-top: 15px;
-    color: #c4b5fd;
+    color: var(--purple-light);
+    font-size: 16px;
 }
 
 .info-box p {
     color: #aaa6c1;
+
     font-size: 13px;
     line-height: 1.7;
+
     margin-top: 12px;
 }
 
@@ -271,34 +477,122 @@ button:hover {
     margin-top: 20px;
 }
 
+/* =========================================
+   FOOTER
+========================================= */
+
 footer {
     margin-top: 35px;
+
     color: #68647d;
     font-size: 10px;
     letter-spacing: 2px;
 }
 
 footer span {
-    color: #a78bfa;
+    color: var(--purple);
 }
 
-@media (max-width: 1050px) {
+/* =========================================
+   TABLET RESPONSIVENESS
+========================================= */
+
+@media (max-width: 1100px) {
+
+    .sidebar {
+        width: 220px;
+        min-width: 220px;
+        flex-basis: 220px;
+    }
+
+    .main {
+        padding: 25px;
+    }
+
     .workspace {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .insights {
+        width: 100%;
+    }
+}
+
+/* =========================================
+   MOBILE RESPONSIVENESS
+========================================= */
+
+@media (max-width: 700px) {
+
+    .sidebar {
+        width: 190px;
+        min-width: 190px;
+        flex-basis: 190px;
+
+        padding: 22px 12px;
+    }
+
+    .main {
+        padding: 18px;
+    }
+
+    .brand {
+        gap: 8px;
+    }
+
+    .brand h2 {
+        font-size: 17px;
+    }
+
+    .sidebar .menu {
+        font-size: 12px;
+        padding: 12px 8px;
     }
 
     .stats {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .stat-card {
+        padding: 15px;
+    }
+
+    .stat-card h2 {
+        font-size: 23px;
+    }
+
+    .topbar h1 {
+        font-size: 24px;
+    }
+
+    .graph-container {
+        height: 450px;
     }
 }
 
-@media (max-width: 650px) {
+/* =========================================
+   SMALL MOBILE SCREENS
+========================================= */
+
+@media (max-width: 480px) {
+
     .sidebar {
         display: none;
     }
 
     .main {
-        padding: 18px;
+        padding: 15px;
+    }
+
+    .topbar {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .graph-header {
+        align-items: flex-start;
+        flex-direction: column;
     }
 
     .stats {
@@ -306,6 +600,6 @@ footer span {
     }
 
     .graph-container {
-        height: 450px;
+        height: 380px;
     }
 }
